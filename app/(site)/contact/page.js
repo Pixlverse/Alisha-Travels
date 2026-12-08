@@ -13,10 +13,11 @@ import { EMAILS, OFFICES, PRIMARY_PHONE, SITE } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { breadcrumbSchema, officeSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Contact Us - Kottayam, Kerala",
   description:
     "Talk to Alisha Tours & Travels. Our office is in Ettumanoor, Kottayam. Phone, WhatsApp, e-mail and a general enquiry form.",
@@ -38,6 +39,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/contact/" />
       {/*
         A LocalBusiness node per physical office, each pointing at the
         organisation as its parent. Declared here rather than sitewide because

@@ -1,8 +1,10 @@
 import { getDestinations } from "@/lib/data/destinations";
 import { getPackages } from "@/lib/data/packages";
-import { getServices } from "@/lib/data/content";
+import { getCampaigns, getServices } from "@/lib/data/content";
+import { getBlogPosts } from "@/lib/data/blog";
 import { SITE } from "@/lib/site";
 import { VISA_PAGES } from "@/lib/content/visa-pages";
+import { COUNTRIES } from "@/lib/content/visa-countries";
 
 /**
  * Dynamic sitemap, served at /sitemap.xml.
@@ -20,10 +22,12 @@ const base = SITE.url.replace(/\/$/, "");
 const url = (path) => `${base}${path}`;
 
 export default async function sitemap() {
-  const [destinations, packages, services] = await Promise.all([
+  const [destinations, packages, services, posts, campaigns] = await Promise.all([
     getDestinations(),
     getPackages({ limit: 500 }),
     getServices(),
+    getBlogPosts(),
+    getCampaigns(),
   ]);
 
   const now = new Date();
@@ -53,6 +57,8 @@ export default async function sitemap() {
     { path: "/about/ramzi-mohammed-ali/", priority: 0.5, changeFrequency: "yearly" },
     { path: "/reviews/", priority: 0.6, changeFrequency: "weekly" },
     { path: "/gallery/", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/blog/", priority: 0.6, changeFrequency: "weekly" },
+    { path: "/campaigns/", priority: 0.4, changeFrequency: "monthly" },
     { path: "/privacy-policy/", priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms-and-conditions/", priority: 0.2, changeFrequency: "yearly" },
     { path: "/contact/", priority: 0.8, changeFrequency: "monthly" },
@@ -87,5 +93,35 @@ export default async function sitemap() {
       priority: 0.6,
     }));
 
-  return [...staticRoutes, ...destinationRoutes, ...packageRoutes, ...serviceRoutes];
+  const blogRoutes = posts.map((post) => ({
+    url: url(post.href),
+    lastModified: post.updatedAt ? new Date(post.updatedAt) : now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const campaignRoutes = campaigns.map((campaign) => ({
+    url: url(`/campaigns/${campaign.slug}/`),
+    lastModified: campaign.updatedAt ? new Date(campaign.updatedAt) : now,
+    changeFrequency: "yearly",
+    priority: 0.4,
+  }));
+
+  // One page per visa country - built from code, not the database.
+  const visaCountryRoutes = COUNTRIES.map((country) => ({
+    url: url(`${VISA_PAGES.tourist.href}${country.slug}/`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...destinationRoutes,
+    ...packageRoutes,
+    ...serviceRoutes,
+    ...visaCountryRoutes,
+    ...campaignRoutes,
+    ...blogRoutes,
+  ];
 }

@@ -6,8 +6,9 @@ import { Section } from "@/components/site/Section";
 import { EMAILS, OFFICES, PRIMARY_PHONE, SITE } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
-export const metadata = pageMetadata({
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
+export const generateMetadata = staticPageMetadata({
   title: "Privacy Policy",
   description:
     `How ${SITE.name} collects, uses and protects the personal information you share with us.`,
@@ -87,6 +88,7 @@ const SECTIONS = [
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <PageSeoJsonLd path="/privacy-policy/" />
       <JsonLd schema={breadcrumbSchema([{ label: "Privacy Policy" }])} />
 
       <PageHeader

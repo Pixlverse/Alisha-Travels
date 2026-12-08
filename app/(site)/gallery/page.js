@@ -7,10 +7,11 @@ import { getGalleryItems } from "@/lib/data/content";
 
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Gallery - Destinations We Travel To",
   description:
     "Photographs of the destinations Alisha Tours & Travels plans trips to, from Dubai and Thailand to Kashmir, Goa and Kerala.",
@@ -31,6 +32,7 @@ export default async function GalleryPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/gallery/" />
       <JsonLd schema={breadcrumbSchema([{ label: "About", href: "/about/" }, { label: "Gallery" }])} />
 
       <PageHeader

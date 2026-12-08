@@ -63,6 +63,7 @@ export default function Footer() {
         { label: "Customer Reviews", href: "/reviews/" },
         { label: "Campaigns", href: "/campaigns/" },
         { label: "Gallery", href: "/gallery/" },
+        { label: "Blog", href: "/blog/" },
         { label: "Contact", href: "/contact/" },
       ],
     },

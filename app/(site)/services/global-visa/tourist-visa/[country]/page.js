@@ -41,7 +41,8 @@ import { SITE, SOCIAL } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 /**
  * /services/global-visa/tourist-visa/<country>/ — one page per country the
  * agency files most often. Copy: lib/content/visa-countries.js, transcribed
@@ -74,11 +75,11 @@ export async function generateMetadata({ params }) {
   const country = getCountry(slug);
   if (!country) return {};
 
-  return pageMetadata({
+  return staticPageMetadata({
     title: country.metaTitle,
     description: country.metaDescription,
     path: `${VISA_PAGES.tourist.href}${country.slug}/`,
-  });
+  })();
 }
 
 /** Tile labels differ by country, so each known label gets its own icon. */
@@ -139,6 +140,7 @@ export default async function CountryVisaPage({ params }) {
 
   return (
     <>
+      <PageSeoJsonLd path={`${VISA_PAGES.tourist.href}${country.slug}/`} />
       <JsonLd
         schema={[
           visaServiceSchema({ href, name: country.title, description: country.metaDescription }),

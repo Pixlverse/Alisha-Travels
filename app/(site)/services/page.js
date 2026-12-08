@@ -11,10 +11,11 @@ import { SERVICES_PRESENTED_AS_PACKAGES } from "@/lib/site";
 
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Our Services - Tickets, Hotels, Visas, Attestation & Tours",
   description:
     "Everything Alisha Tours & Travels handles in-house: IATA air ticketing, hotel booking, travel insurance, customized tours, MICE and corporate travel, educational and adventure tours, and certificate attestation.",
@@ -76,6 +77,7 @@ export default async function ServicesPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/services/" />
       <JsonLd schema={breadcrumbSchema([{ label: "Services" }])} />
 
       <PageHeader

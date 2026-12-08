@@ -10,10 +10,11 @@ import { getServices } from "@/lib/data/content";
 
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Fixed Departures - Upcoming Group Tours",
   description:
     "Group departures on set dates at set prices, with itineraries already tested and a tour manager travelling with the group. Upcoming international and domestic departures from Kerala.",
@@ -33,6 +34,7 @@ export default async function FixedDeparturesPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/fixed-departures/" />
       <JsonLd schema={breadcrumbSchema([{ label: "Fixed Departures" }])} />
 
       <PageHeader

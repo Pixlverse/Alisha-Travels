@@ -14,22 +14,20 @@ import { getResource } from "@/lib/admin/resources";
  * on the server where the client cannot reach it.
  */
 
-/** Public paths that go stale when content changes. */
+/**
+ * Refresh the public site after a content change.
+ *
+ * The whole site, from the root layout down. The earlier per-section list
+ * called revalidatePath("/packages", "layout") and so on, but "layout" only
+ * matches a layout.js AT that path, and none of those sections has one - so
+ * a save cleared nothing and edits appeared only when the 10-minute cache ran
+ * out. Content touches many pages at once anyway (a package shows on the
+ * homepage, its destination, the departures calendar, the sitemap), and
+ * marking the site stale costs nothing: each page is rebuilt on its next
+ * visit, not all at once.
+ */
 function revalidateFor(resourceKey) {
-  const map = {
-    destinations: ["/", "/destinations", "/packages"],
-    packages: ["/", "/packages", "/destinations", "/fixed-departures"],
-    departures: ["/", "/fixed-departures", "/packages"],
-    services: ["/", "/services", "/about"],
-    testimonials: ["/", "/reviews", "/about"],
-    gallery: ["/gallery"],
-    offices: ["/contact"],
-  };
-
-  for (const path of map[resourceKey] || []) {
-    // `layout` so nested dynamic routes under the path are cleared too.
-    revalidatePath(path, "layout");
-  }
+  revalidatePath("/", "layout");
   revalidatePath(`/admin/${resourceKey}/`);
   revalidatePath("/admin/");
 }

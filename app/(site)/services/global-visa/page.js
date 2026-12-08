@@ -23,7 +23,8 @@ import { visaServiceSchema } from "@/lib/seo/visa";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { whatsappLink } from "@/lib/whatsapp";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 /**
  * /services/global-visa/: the hub for the three visa pages.
  *
@@ -33,7 +34,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: HUB.meta.title,
   description: HUB.meta.description,
   path: VISA_PAGES.hub.href,
@@ -56,6 +57,7 @@ export default async function GlobalVisaPage() {
 
   return (
     <>
+      <PageSeoJsonLd path={VISA_PAGES.hub.href} />
       <JsonLd
         schema={[
           visaServiceSchema({

@@ -15,4 +15,6 @@ export { default as Office } from "./Office.js";
 export { default as Enquiry } from "./Enquiry.js";
 export { default as AdminUser } from "./AdminUser.js";
 export { default as Payment } from "./Payment.js";
+export { default as BlogPost } from "./BlogPost.js";
+export { default as PageSeo } from "./PageSeo.js";
 export { slugify } from "./_shared.js";

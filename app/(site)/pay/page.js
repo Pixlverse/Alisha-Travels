@@ -6,11 +6,12 @@ import { Section } from "@/components/site/Section";
 import { isTestMode } from "@/lib/razorpay";
 import { PRIMARY_PHONE } from "@/lib/site";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 // Test mode is read from the environment per request.
 export const dynamic = "force-dynamic";
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Pay Online",
   description:
     "Pay your Alisha Tours & Travels booking advance or balance online by UPI, card or net banking, processed securely by Razorpay.",
@@ -39,6 +40,7 @@ export default async function PayPage({ searchParams }) {
 
   return (
     <>
+      <PageSeoJsonLd path="/pay/" />
       <header className="border-b border-line bg-gradient-to-b from-brand-50 to-white">
         <div className="container-page py-5 sm:py-6">
           <Breadcrumbs

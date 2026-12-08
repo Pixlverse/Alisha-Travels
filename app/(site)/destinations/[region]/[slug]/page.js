@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { breadcrumbSchema, faqSchema, touristDestinationSchema } from "@/lib/seo/schema";
 
 import { pageMetadata } from "@/lib/seo/metadata";
+import CustomJsonLd from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
 /**
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }) {
     path: `/destinations/${region}/${slug}/`,
     image: destination.heroImage?.url,
     imageAlt: destination.heroImage?.alt || destination.name,
+    customHead: destination.seoHead,
   });
 }
 
@@ -83,6 +85,7 @@ export default async function DestinationPage({ params }) {
 
   return (
     <>
+      <CustomJsonLd html={destination.seoHead} />
       <JsonLd
         schema={[
           touristDestinationSchema(destination),

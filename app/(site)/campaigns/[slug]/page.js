@@ -15,6 +15,7 @@ import { SITE } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
 import { pageMetadata } from "@/lib/seo/metadata";
+import CustomJsonLd from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
 export async function generateStaticParams() {
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }) {
     image: campaign.heroImage?.url,
     imageAlt: campaign.heroImage?.alt,
     type: "article",
+    customHead: campaign.seoHead,
   });
 }
 
@@ -46,6 +48,7 @@ export default async function CampaignPage({ params }) {
 
   return (
     <>
+      <CustomJsonLd html={campaign.seoHead} />
       <JsonLd schema={breadcrumbSchema(crumbs)} />
 
       {/* The photograph carries the page, so it is the page — the same

@@ -64,6 +64,12 @@ export const faqSchema = new mongoose.Schema(
 export const seoSchema = {
   metaTitle: { type: String, trim: true, maxlength: 120 },
   metaDescription: { type: String, trim: true, maxlength: 320 },
+  /**
+   * Tags pasted by the SEO consultant - <title>, <meta>, <link rel="canonical">
+   * and JSON-LD <script> blocks. Never injected raw: lib/seo/customHead.js
+   * parses the tags it understands into page metadata and drops the rest.
+   */
+  seoHead: { type: String, default: "", maxlength: 20000 },
 };
 
 /** Turn "Kashmir & Srinagar" into "kashmir-srinagar". */

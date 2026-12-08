@@ -21,6 +21,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo/schema";
 import { cn } from "@/lib/utils";
 
 import { pageMetadata } from "@/lib/seo/metadata";
+import CustomJsonLd from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
 export async function generateStaticParams() {
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }) {
     description: service.metaDescription || service.shortDescription,
     path: `/services/${slug}/`,
     image: service.heroImage?.url,
+    customHead: service.seoHead,
   });
 }
 
@@ -57,6 +59,7 @@ export default async function ServicePage({ params }) {
 
   return (
     <>
+      <CustomJsonLd html={service.seoHead} />
       <JsonLd
         schema={[serviceSchema(service), breadcrumbSchema(crumbs), faqSchema(service.faqs)]}
       />

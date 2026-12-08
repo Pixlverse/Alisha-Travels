@@ -14,10 +14,11 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Ramzi Mohammed Ali - Founder",
   description:
     "Ramzi Mohammed Ali founded Alisha Tours & Travels in Ettumanoor in 2013 with one desk and one conviction: a traveller should never have to chase anyone.",
@@ -41,6 +42,7 @@ const { story, visionMission } = ABOUT_SECTIONS;
 export default function FounderPage() {
   return (
     <>
+      <PageSeoJsonLd path="/about/ramzi-mohammed-ali/" />
       <JsonLd schema={breadcrumbSchema([{ label: "About", href: "/about/" }, { label: "Ramzi Mohammed Ali" }])} />
 
       <header className="border-b border-line bg-gradient-to-b from-brand-50 to-white">

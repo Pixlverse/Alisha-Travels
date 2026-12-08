@@ -153,7 +153,7 @@ export default function ImageField({ id, value, onChange, folder = "misc", help,
   );
 }
 
-async function uploadImage(file, folder) {
+export async function uploadImage(file, folder) {
   const body = new FormData();
   body.append("file", file);
   body.append("folder", folder);

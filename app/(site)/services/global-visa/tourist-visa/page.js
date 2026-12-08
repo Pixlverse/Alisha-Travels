@@ -25,14 +25,15 @@ import { visaServiceSchema } from "@/lib/seo/visa";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { whatsappLink } from "@/lib/whatsapp";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 /** /services/global-visa/tourist-visa/. Copy: lib/content/tourist-visa.js. */
 
 export const revalidate = 600;
 
 const PAGE = VISA_PAGES.tourist;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: TOURIST.meta.title,
   description: TOURIST.meta.description,
   path: PAGE.href,
@@ -60,6 +61,7 @@ export default async function TouristVisaPage() {
 
   return (
     <>
+      <PageSeoJsonLd path={PAGE.href} />
       <JsonLd
         schema={[
           visaServiceSchema({

@@ -14,10 +14,11 @@ import { ABOUT_HERO, ABOUT_SECTIONS } from "@/lib/content/about";
 import { SITE, SOCIAL } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "About Alisha Tours & Travels - IATA Accredited Since 2013",
   description:
     "Ramzi Mohammed Ali founded Alisha Tours & Travels in 2013 on one conviction: a traveller should never have to chase anyone. IATA accredited, 4.8★ on Google reviews, based in Kottayam, Kerala.",
@@ -81,6 +82,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/about/" />
       {/* ------------------------------- Hero -------------------------------- */}
       {/*
         The photograph is the BACKGROUND of the panel, not a picture sitting on

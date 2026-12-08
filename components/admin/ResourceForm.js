@@ -10,6 +10,7 @@ import ImageListField from "./fields/ImageListField";
 import ObjectListField from "./fields/ObjectListField";
 import { StatusDot } from "./StatusBadge";
 import StringListField from "./fields/StringListField";
+import RichTextField from "./fields/RichTextField";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -133,7 +134,7 @@ export default function ResourceForm({
                 key={field.name}
                 className={cn(
                   "space-y-1.5",
-                  ["textarea", "stringList", "objectList", "imageList", "image"].includes(field.type) &&
+                  ["textarea", "code", "richText", "stringList", "objectList", "imageList", "image"].includes(field.type) &&
                     "sm:col-span-2"
                 )}
               >
@@ -237,6 +238,22 @@ function FieldControl({ field, value, onChange, values, refOptions }) {
           required={field.required}
         />
       );
+
+    case "code":
+      return (
+        <Textarea
+          id={id}
+          rows={field.rows || 8}
+          value={value ?? ""}
+          placeholder={field.placeholder}
+          spellCheck={false}
+          onChange={(event) => onChange(event.target.value)}
+          className="font-mono text-xs leading-relaxed"
+        />
+      );
+
+    case "richText":
+      return <RichTextField id={id} value={value} onChange={onChange} />;
 
     case "number":
       return (

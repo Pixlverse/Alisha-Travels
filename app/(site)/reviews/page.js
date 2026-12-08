@@ -12,10 +12,11 @@ import { SITE, SOCIAL } from "@/lib/site";
 import { ABOUT_SECTIONS } from "@/lib/content/about";
 import { breadcrumbSchema, reviewsSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Customer Reviews - 4.8★ on Google",
   description:
     "What travellers say about Alisha Tours & Travels. 4.8 on Google reviews and 4.9 on JustDial, earned one traveller at a time since 2013.",
@@ -59,6 +60,7 @@ export default async function ReviewsPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/reviews/" />
       {/* Only the reviews this page actually renders are described. */}
       <JsonLd
         schema={[

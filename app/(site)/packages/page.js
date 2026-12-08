@@ -12,10 +12,11 @@ import Link from "next/link";
 
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Tour Packages - Honeymoon, Family, Group & Corporate",
   description:
     "Every package Alisha Tours & Travels has built and priced - filter by destination, budget, duration and the kind of trip. Fixed group departures and customized itineraries, all in INR.",
@@ -30,6 +31,7 @@ export default async function PackagesPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/packages/" />
       <JsonLd schema={breadcrumbSchema([{ label: "Packages" }])} />
 
       <PageHeader

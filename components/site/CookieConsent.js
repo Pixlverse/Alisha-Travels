@@ -15,8 +15,8 @@ import { SITE } from "@/lib/site";
  * not injected at all until the visitor accepts — the <Script> below simply
  * does not render otherwise, so no request is made and no cookie is set.
  *
- * The container ID is the legacy one (GTM-NF9ST9W5), reused deliberately so
- * historical analytics stay continuous rather than restarting from zero.
+ * Every container in SITE.gtmIds loads: the legacy one (GTM-NF9ST9W5), kept
+ * so historical analytics stay continuous, and the SEO team's (GTM-TRRCKFFM).
  *
  * An alternative worth knowing about: Google Consent Mode v2 loads GTM
  * immediately with consent defaulted to "denied" and updates it on accept.
@@ -63,14 +63,17 @@ export default function CookieConsent() {
 
   return (
     <>
-      {consent === "granted" && SITE.gtmId ? (
-        <Script id="gtm-loader" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      {consent === "granted"
+        ? SITE.gtmIds.map((gtmId) => (
+            <Script key={gtmId} id={`gtm-${gtmId}`} strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
 j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${SITE.gtmId}');`}
-        </Script>
-      ) : null}
+})(window,document,'script','dataLayer','${gtmId}');`}
+            </Script>
+          ))
+        : null}
 
       {consent === "undecided" ? (
         <div

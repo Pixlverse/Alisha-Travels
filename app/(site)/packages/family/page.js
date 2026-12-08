@@ -9,10 +9,11 @@ import { getCategoryPage } from "@/lib/data/content";
 import { getDestinations } from "@/lib/data/destinations";
 import { getPackages } from "@/lib/data/packages";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Family Tour Packages from Kerala",
   description:
     "Family holiday packages to Dubai, Singapore, Kerala, Kashmir, Goa and Rajasthan - paced for children and grandparents, with flights, hotels and transfers arranged.",
@@ -62,6 +63,7 @@ export default async function CategoryPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/packages/family/" />
       <PageHeader
         eyebrow={`Family · ${packages.length} ${packages.length === 1 ? "package" : "packages"}`}
         title="Family holidays that account for everyone travelling."

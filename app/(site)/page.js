@@ -48,7 +48,8 @@ import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getDepartures } from "@/lib/data/departures";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 /**
  * Content is edited through /admin/ rather than by redeploying, so pages are
  * statically generated and revalidated on a ten-minute window. A price change
@@ -226,7 +227,7 @@ const HOMEPAGE_DESTINATIONS = [
 
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Alisha Tours & Travels - Tour Packages from Kerala",
   description:
     "IATA-accredited travel agency in Kottayam, Kerala. Customized tour packages, fixed group departures, honeymoons, family holidays and corporate travel, domestic and international.",
@@ -343,6 +344,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/" />
       <Hero destinations={destinations} testimonials={testimonials} />
 
       {/* --------------------- Our Journey in Numbers ------------------------ */}

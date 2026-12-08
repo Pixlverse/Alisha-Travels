@@ -46,6 +46,7 @@ import { breadcrumbSchema, faqSchema, touristTripSchema } from "@/lib/seo/schema
 import { cn } from "@/lib/utils";
 
 import { pageMetadata } from "@/lib/seo/metadata";
+import CustomJsonLd from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
 const CATEGORY_LABEL = Object.fromEntries(PACKAGE_CATEGORIES.map((c) => [c.slug, c.label]));
@@ -65,6 +66,7 @@ export async function generateMetadata({ params }) {
     path: `/packages/${slug}/`,
     image: pkg.heroImage?.url,
     imageAlt: pkg.heroImage?.alt || pkg.title,
+    customHead: pkg.seoHead,
   });
 }
 
@@ -148,6 +150,7 @@ export default async function PackagePage({ params }) {
 
   return (
     <>
+      <CustomJsonLd html={pkg.seoHead} />
       <JsonLd schema={[touristTripSchema(pkg), breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       {/* ------------------------------- Hero -------------------------------- */}

@@ -28,14 +28,15 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 /** /services/global-visa/uk-settlement-visa/. Copy: lib/content/visa.js. */
 
 export const revalidate = 600;
 
 const PAGE = VISA_PAGES.settlement;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: SETTLEMENT.meta.title,
   description: SETTLEMENT.meta.description,
   path: PAGE.href,
@@ -63,6 +64,7 @@ export default async function SettlementVisaPage() {
 
   return (
     <>
+      <PageSeoJsonLd path={PAGE.href} />
       <JsonLd
         schema={[
           visaServiceSchema({

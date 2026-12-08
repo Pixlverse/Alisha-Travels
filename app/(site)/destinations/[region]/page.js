@@ -6,7 +6,8 @@ import PageHeader from "@/components/site/PageHeader";
 import { Section } from "@/components/site/Section";
 import { getDestinations } from "@/lib/data/destinations";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
 /**
@@ -43,11 +44,11 @@ export async function generateMetadata({ params }) {
   const config = REGIONS[region];
   if (!config) return {};
 
-  return pageMetadata({
+  return staticPageMetadata({
     title: config.metaTitle,
     description: config.metaDescription,
     path: `/destinations/${region}/`,
-  });
+  })();
 }
 
 export default async function RegionPage({ params }) {
@@ -61,6 +62,7 @@ export default async function RegionPage({ params }) {
 
   return (
     <>
+      <PageSeoJsonLd path={`/destinations/${region}/`} />
       <PageHeader
         // Was {destinations.length} destinations. The client does not want the
         // size of the destination list published anywhere on the site, and a

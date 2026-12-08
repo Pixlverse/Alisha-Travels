@@ -9,10 +9,11 @@ import { getCategoryPage } from "@/lib/data/content";
 import { getDestinations } from "@/lib/data/destinations";
 import { getPackages } from "@/lib/data/packages";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Group Tour Packages & Fixed Departures",
   description:
     "Group tours and fixed departures from Kerala - set dates, set prices and a tour manager with the group.",
@@ -62,6 +63,7 @@ export default async function CategoryPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/packages/group-tours/" />
       <PageHeader
         eyebrow={`Group Tours · ${packages.length} ${packages.length === 1 ? "package" : "packages"}`}
         title="Group departures on set dates, at set prices."

@@ -9,10 +9,11 @@ import { getCategoryPage } from "@/lib/data/content";
 import { getDestinations } from "@/lib/data/destinations";
 import { getPackages } from "@/lib/data/packages";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: "Honeymoon Packages from Kerala",
   description:
     "Honeymoon packages to the Maldives, Bali, Dubai, Andaman and more - private villas, transfers and itineraries built around the two of you. Priced in INR from Kerala.",
@@ -62,6 +63,7 @@ export default async function CategoryPage() {
 
   return (
     <>
+      <PageSeoJsonLd path="/packages/honeymoon/" />
       <PageHeader
         eyebrow={`Honeymoon · ${packages.length} ${packages.length === 1 ? "package" : "packages"}`}
         title="Honeymoons, planned so neither of you has to."

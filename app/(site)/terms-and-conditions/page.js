@@ -7,8 +7,9 @@ import { PACKAGE_TERMS } from "@/lib/content/package-policies";
 import { EMAILS, PRIMARY_PHONE, SITE } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 
-import { pageMetadata } from "@/lib/seo/metadata";
-export const metadata = pageMetadata({
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
+export const generateMetadata = staticPageMetadata({
   title: "Terms & Conditions",
   description:
     `The booking, payment, cancellation and refund terms for travel booked with ${SITE.name}.`,
@@ -24,6 +25,7 @@ export const metadata = pageMetadata({
 export default function TermsPage() {
   return (
     <>
+      <PageSeoJsonLd path="/terms-and-conditions/" />
       <JsonLd schema={breadcrumbSchema([{ label: "Terms & Conditions" }])} />
 
       <PageHeader

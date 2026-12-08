@@ -731,3 +731,69 @@
     break-after: avoid;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Rich text - blog bodies, on the site AND in the dashboard editor, so the   */
+/*  editor shows what the published post will look like.                       */
+/* -------------------------------------------------------------------------- */
+@layer components {
+  .rich-text {
+    @apply text-[1.0625rem] leading-[1.8] text-ink-soft sm:text-lg;
+  }
+  .rich-text > * + * {
+    @apply mt-5;
+  }
+  .rich-text h2 {
+    @apply mt-12 text-[1.5rem] leading-tight font-extrabold tracking-[-0.015em] text-ink sm:text-[1.75rem];
+  }
+  .rich-text h3 {
+    @apply mt-9 text-[1.25rem] leading-snug font-bold text-ink sm:text-[1.3125rem];
+  }
+  .rich-text h2 + *,
+  .rich-text h3 + * {
+    @apply mt-3;
+  }
+  .rich-text strong,
+  .rich-text b {
+    @apply font-semibold text-ink;
+  }
+  .rich-text a {
+    @apply font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-brand-600;
+  }
+  .rich-text mark {
+    @apply rounded-sm bg-sun/25 px-0.5 text-ink;
+  }
+  .rich-text ul,
+  .rich-text ol {
+    @apply space-y-2 pl-6;
+  }
+  .rich-text ul {
+    @apply list-disc marker:text-brand-500;
+  }
+  .rich-text ol {
+    @apply list-decimal marker:font-semibold marker:text-brand-700;
+  }
+  .rich-text li > p {
+    @apply m-0;
+  }
+  .rich-text blockquote {
+    @apply my-9 border-l-[3px] border-brand-500 py-1 pl-6 font-display text-[1.375rem] leading-snug text-ink italic sm:text-[1.5rem];
+  }
+  .rich-text blockquote p {
+    @apply m-0;
+  }
+  .rich-text hr {
+    @apply my-12 border-0 text-center before:tracking-[0.6em] before:text-brand-300 before:content-['•••'];
+  }
+  .rich-text code {
+    @apply rounded bg-mist-100 px-1.5 py-0.5 font-mono text-[0.9em] text-ink;
+  }
+
+  /* Dashboard editor: tighter, and the empty-state placeholder. */
+  .rich-text-editor {
+    @apply text-base leading-[1.75];
+  }
+  .rich-text-editor p.is-editor-empty:first-child::before {
+    @apply pointer-events-none float-left h-0 text-ink-muted content-[attr(data-placeholder)];
+  }
+}

@@ -24,14 +24,15 @@ import { visaServiceSchema } from "@/lib/seo/visa";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { whatsappLink } from "@/lib/whatsapp";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 /** /services/global-visa/uk-ireland-dependant-visa/. Copy: lib/content/visa.js. */
 
 export const revalidate = 600;
 
 const PAGE = VISA_PAGES.dependant;
 
-export const metadata = pageMetadata({
+export const generateMetadata = staticPageMetadata({
   title: DEPENDANT.meta.title,
   description: DEPENDANT.meta.description,
   path: PAGE.href,
@@ -58,6 +59,7 @@ export default async function DependantVisaPage() {
 
   return (
     <>
+      <PageSeoJsonLd path={PAGE.href} />
       <JsonLd
         schema={[
           visaServiceSchema({

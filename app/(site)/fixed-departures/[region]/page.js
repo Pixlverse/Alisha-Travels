@@ -9,7 +9,8 @@ import { getDeparturesSplit } from "@/lib/data/departures";
 import { getDestinations } from "@/lib/data/destinations";
 import { getServices } from "@/lib/data/content";
 
-import { pageMetadata } from "@/lib/seo/metadata";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { PageSeoJsonLd } from "@/components/site/CustomJsonLd";
 export const revalidate = 600;
 
 /**
@@ -49,11 +50,11 @@ export async function generateMetadata({ params }) {
   const config = REGIONS[region];
   if (!config) return {};
 
-  return pageMetadata({
+  return staticPageMetadata({
     title: config.metaTitle,
     description: config.metaDescription,
     path: `/fixed-departures/${region}/`,
-  });
+  })();
 }
 
 export default async function RegionCalendarPage({ params }) {
@@ -73,6 +74,7 @@ export default async function RegionCalendarPage({ params }) {
 
   return (
     <>
+      <PageSeoJsonLd path={`/fixed-departures/${region}/`} />
       <PageHeader
         eyebrow={`${config.label} · ${upcoming.length} upcoming`}
         title={config.heading}

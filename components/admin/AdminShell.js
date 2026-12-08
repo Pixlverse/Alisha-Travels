@@ -17,6 +17,8 @@ import {
   MessageSquareQuote,
   Package,
   Users,
+  Newspaper,
+  SearchCheck,
   Wrench,
   X,
 } from "lucide-react";
@@ -47,6 +49,8 @@ const NAV = [
   { href: "/admin/campaigns/", label: "Campaigns", icon: HandHeart, adminOnly: true },
   { href: "/admin/testimonials/", label: "Testimonials", icon: MessageSquareQuote, adminOnly: true },
   { href: "/admin/gallery/", label: "Gallery", icon: Images, adminOnly: true },
+  { href: "/admin/blog/", label: "Blog", icon: Newspaper, adminOnly: true },
+  { href: "/admin/pageSeo/", label: "Page SEO", icon: SearchCheck, adminOnly: true },
   { href: "/admin/offices/", label: "Offices", icon: Building2, adminOnly: true },
   { section: "Administration" },
   { href: "/admin/users/", label: "Team accounts", icon: Users, adminOnly: true },
