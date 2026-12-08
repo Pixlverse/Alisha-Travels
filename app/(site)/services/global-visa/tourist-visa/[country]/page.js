@@ -52,7 +52,10 @@ import { pageMetadata } from "@/lib/seo/metadata";
  */
 
 export const revalidate = 600;
-export const dynamicParams = false;
+// dynamicParams stays at its default (true). With `false`, any country missing
+// from the build's prerender list is answered with Next's stock 404 - which is
+// what production served for every country page. Unknown slugs still 404:
+// the page itself calls notFound() when getCountry() finds nothing.
 
 export function generateStaticParams() {
   if (process.env.NODE_ENV !== "production") {
