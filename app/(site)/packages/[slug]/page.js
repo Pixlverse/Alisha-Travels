@@ -21,7 +21,7 @@ import Button from "@/components/site/Button";
 import CallbackForm from "@/components/site/CallbackForm";
 import EnquiryCta from "@/components/site/EnquiryCta";
 import EnquiryDialog from "@/components/site/EnquiryDialog";
-import Faqs from "@/components/site/Faqs";
+import PackageFaqs from "@/components/site/PackageFaqs";
 import Itinerary from "@/components/site/Itinerary";
 import JsonLd from "@/components/site/JsonLd";
 import PackageActions from "@/components/site/PackageActions";
@@ -679,7 +679,28 @@ export default async function PackagePage({ params }) {
 
             {faqs.length ? (
               <div className="mt-14">
-                <Faqs faqs={faqs} id="package-faqs" title="Questions about this tour" />
+                <PackageFaqs faqs={faqs}>
+                  <EnquiryDialog
+                    label="Ask us"
+                    size="sm"
+                    destinations={destinations}
+                    services={services}
+                    packageTitle={title}
+                    packageSlug={slug}
+                    destinationSlug={destination?.slug}
+                    source={`/packages/${slug}/`}
+                    sourceLabel={title}
+                    title={`A question about ${title}`}
+                  />
+                  <Button
+                    href={whatsappLink({ packageTitle: title, destinationName: destination?.name })}
+                    variant="whatsapp"
+                    size="sm"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    WhatsApp
+                  </Button>
+                </PackageFaqs>
               </div>
             ) : null}
 
