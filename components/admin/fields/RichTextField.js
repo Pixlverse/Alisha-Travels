@@ -5,6 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
 import Highlight from "@tiptap/extension-highlight";
 import Placeholder from "@tiptap/extension-placeholder";
+import { TableKit } from "@tiptap/extension-table";
 import {
   AlignCenter,
   AlignLeft,
@@ -24,6 +25,7 @@ import {
   Redo2,
   RemoveFormatting,
   Strikethrough,
+  Table as TableIcon,
   Underline as UnderlineIcon,
   Undo2,
 } from "lucide-react";
@@ -35,7 +37,7 @@ import { cn } from "@/lib/utils";
  *
  * What it can produce is deliberately the same short list the server keeps
  * when it sanitises the HTML (lib/rich-html.js) - headings, paragraphs,
- * emphasis, lists, quotes, links, alignment - so what the editor shows is
+ * emphasis, lists, quotes, links, alignment, tables - so what the editor shows is
  * what the post will look like. No photos in the body: a post's only image
  * is its thumbnail (the cover photo field), per the client.
  */
@@ -52,6 +54,10 @@ export default function RichTextField({ id, value, onChange }) {
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Highlight,
       Placeholder.configure({ placeholder: "Start writing the post…" }),
+      // Tables: insert from the toolbar, or paste one from Google Docs, Word
+      // or a spreadsheet. Column widths follow the content on the site, so
+      // drag-to-resize is off.
+      TableKit.configure({ table: { resizable: false } }),
     ],
     content: value || "",
     editorProps: {
@@ -84,6 +90,7 @@ export default function RichTextField({ id, value, onChange }) {
             left: e.isActive({ textAlign: "left" }),
             center: e.isActive({ textAlign: "center" }),
             right: e.isActive({ textAlign: "right" }),
+            table: e.isActive("table"),
             canUndo: e.can().undo(),
             canRedo: e.can().redo(),
           }
@@ -138,11 +145,37 @@ export default function RichTextField({ id, value, onChange }) {
         {state.link ? (
           <Tool label="Remove link" onClick={run((c) => c.extendMarkRange("link").unsetLink())} icon={Link2Off} />
         ) : null}
+        <Tool
+          label="Insert table"
+          active={state.table}
+          onClick={run((c) => c.insertTable({ rows: 3, cols: 3, withHeaderRow: true }))}
+          icon={TableIcon}
+        />
         <Divider />
         <Tool label="Clear formatting" onClick={run((c) => c.unsetAllMarks().clearNodes())} icon={RemoveFormatting} />
         <Tool label="Undo" onClick={run((c) => c.undo())} icon={Undo2} disabled={!state.canUndo} />
         <Tool label="Redo" onClick={run((c) => c.redo())} icon={Redo2} disabled={!state.canRedo} />
       </div>
+
+      {/* Table controls - shown while the cursor is inside a table. */}
+      {state.table ? (
+        <div
+          role="toolbar"
+          aria-label="Table"
+          className="sticky top-[2.875rem] z-10 flex flex-wrap items-center gap-1 border-b border-line bg-brand-50/95 px-2 py-1.5 backdrop-blur"
+        >
+          <span className="mr-1 text-[0.6875rem] font-bold tracking-wide text-brand-800 uppercase">Table</span>
+          <TableTool onClick={run((c) => c.addRowBefore())}>+ Row above</TableTool>
+          <TableTool onClick={run((c) => c.addRowAfter())}>+ Row below</TableTool>
+          <TableTool onClick={run((c) => c.addColumnBefore())}>+ Column left</TableTool>
+          <TableTool onClick={run((c) => c.addColumnAfter())}>+ Column right</TableTool>
+          <TableTool onClick={run((c) => c.toggleHeaderRow())}>Header row on/off</TableTool>
+          <span aria-hidden="true" className="mx-1 h-5 w-px bg-brand-200" />
+          <TableTool danger onClick={run((c) => c.deleteRow())}>Delete row</TableTool>
+          <TableTool danger onClick={run((c) => c.deleteColumn())}>Delete column</TableTool>
+          <TableTool danger onClick={run((c) => c.deleteTable())}>Delete table</TableTool>
+        </div>
+      ) : null}
 
       <EditorContent editor={editor} />
     </div>
@@ -165,6 +198,24 @@ function Tool({ label, icon: Icon, onClick, active = false, disabled = false }) 
       )}
     >
       <Icon className="size-4" aria-hidden="true" />
+    </button>
+  );
+}
+
+function TableTool({ children, onClick, danger = false }) {
+  return (
+    <button
+      type="button"
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onClick}
+      className={cn(
+        "rounded-md px-2 py-1 text-xs font-medium ring-1 transition-colors",
+        danger
+          ? "text-destructive ring-destructive/20 hover:bg-destructive/10"
+          : "bg-white text-ink-soft ring-line hover:text-ink hover:ring-brand-300"
+      )}
+    >
+      {children}
     </button>
   );
 }

@@ -12,6 +12,7 @@ import WhatsAppIcon from "@/components/site/icons/WhatsAppIcon";
 import { FacebookIcon } from "@/components/site/icons/SocialIcons";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/data/blog";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { wrapTables } from "@/lib/rich-html";
 import { ORG_ID, breadcrumbSchema } from "@/lib/seo/schema";
 import { SITE } from "@/lib/site";
 
@@ -104,7 +105,7 @@ export default async function BlogPostPage({ params }) {
             <div
               className="rich-text mx-auto max-w-3xl [&>p:first-child]:text-[1.1875rem] [&>p:first-child]:text-ink sm:[&>p:first-child]:text-xl"
               // Sanitised on save by lib/rich-html.js to a fixed allow-list.
-              dangerouslySetInnerHTML={{ __html: post.body }}
+              dangerouslySetInnerHTML={{ __html: wrapTables(post.body) }}
             />
 
             <footer className="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
